@@ -31,4 +31,5 @@
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
+  <url><loc>https://debt-freeblueprint.com/start.html</loc><priority>0.7</priority><changefreq>monthly</changefreq></url>
 </urlset>
