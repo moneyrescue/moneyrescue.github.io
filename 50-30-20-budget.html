@@ -253,7 +253,7 @@
     <!-- Text lockup -->
     <div>
       <div style="font-family:'Playfair Display',Georgia,serif; font-size:1.25rem; font-weight:700; color:#102a43; letter-spacing:-0.2px; line-height:1.2;">The Debt-Free Blueprint</div>
-      <div style="font-family:'Playfair Display',Georgia,serif; font-size:11px; font-style:italic; color:#147a4d; letter-spacing:0.14em; margin-top:3px;">Evidence-based personal finance</div>
+      <div style="font-family:'Playfair Display',Georgia,serif; font-size:11px; font-style:italic; color:#147a4d; letter-spacing:0.14em; margin-top:3px;">Personal finance for paycheck families</div>
     </div>
  
   </a>
@@ -300,7 +300,7 @@
        <circle cx="30" cy="24" r="4" fill="#5fc98f"/>
      </svg>
    </div>
-    <span>The Blueprint Team&nbsp;·&nbsp; Updated May 2026 &nbsp;·&nbsp; 10 min read</span>
+    <span>Sam, The Debt-Free Blueprint&nbsp;·&nbsp; Updated May 2026 &nbsp;·&nbsp; 10 min read</span>
   </div>
 </div>
 
@@ -321,6 +321,7 @@
         <div class="field-wrap">
           <label class="field-label">Period</label>
           <div class="period-toggle">
+            <button class="period-btn" id="btn-check" onclick="setPeriod('check')">Per Paycheck</button>
             <button class="period-btn active" id="btn-monthly" onclick="setPeriod('monthly')">Monthly</button>
             <button class="period-btn" id="btn-annual" onclick="setPeriod('annual')">Annual</button>
           </div>
@@ -436,6 +437,15 @@
     <div class="highlight">
       <strong>The takeaway:</strong> Every dollar you shift from wants to debt payoff shortens your timeline. The 50/30/20 rule is not just a budgeting method — it is a debt payoff accelerator when you tilt the ratios.
     </div>
+
+    <h2>Paid Every Two Weeks? Split Each Check, Not the Month</h2>
+    <p>If you're paid every other Friday, that $4,800 a month really arrives as about $2,215 per check (26 checks a year, not 24). Apply 50/30/20 to each check as it lands:</p>
+    <ul>
+      <li><strong>Needs:</strong> about $1,108 per check, held for the bills due before your next payday</li>
+      <li><strong>Wants:</strong> about $665 per check</li>
+      <li><strong>Savings and debt:</strong> about $443 per check, moved out the day it arrives</li>
+    </ul>
+    <p>Because 26 checks don't divide evenly into 12 months, two months a year bring a third paycheck. Your bills are already covered by the other two, so that third check can go almost entirely to debt or savings. Use the <strong>Per Paycheck</strong> button in the calculator above to see your split.</p>
 
     <h2>When 50/30/20 Doesn't Fit: Tight-Budget Adaptations</h2>
     <p>In high cost-of-living areas, 50% for needs can be unrealistic. If your rent alone eats 45% of your income, do not abandon budgeting — adapt the ratios:</p>
@@ -580,7 +590,7 @@
           </svg>
           <div style="font-family:'Playfair Display',Georgia,serif; font-size:1rem; font-weight:700; color:#fff;">The Debt-Free Blueprint</div>
         </div>
-        <p style="font-size:13px; line-height:1.7; color:rgba(255,255,255,0.45); margin-bottom:14px;">Evidence-based personal finance guides for Americans working to eliminate debt.</p>
+        <p style="font-size:13px; line-height:1.7; color:rgba(255,255,255,0.45); margin-bottom:14px;">Plain-English personal finance guides for paycheck families working to get out of debt.</p>
         <a href="mailto:info@debt-freeblueprint.com" style="font-size:12px; color:#5fc98f; text-decoration:none;">info@debt-freeblueprint.com</a>
       </div>
  
@@ -588,7 +598,7 @@
       <div>
         <div style="font-family:'Playfair Display',Georgia,serif; font-size:11px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:rgba(255,255,255,0.35); margin-bottom:14px;">Free Tools</div>
         <div style="display:flex; flex-direction:column; gap:8px;">
-          <a href="/" style="font-size:13px; color:rgba(255,255,255,0.6); text-decoration:none;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.6)'">7-Step Debt Guide</a>
+          <a href="/" style="font-size:13px; color:rgba(255,255,255,0.6); text-decoration:none;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.6)'">Home: The Paycheck System</a>
           <a href="/debt-snowball-calculator.html" style="font-size:13px; color:rgba(255,255,255,0.6); text-decoration:none;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.6)'">Snowball Calculator</a>
           <a href="/50-30-20-budget.html" style="font-size:13px; color:rgba(255,255,255,0.6); text-decoration:none;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.6)'">50/30/20 Budget</a>
           <a href="/how-to-build-credit.html" style="font-size:13px; color:rgba(255,255,255,0.6); text-decoration:none;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.6)'">Build Credit</a>
@@ -646,6 +656,7 @@
     period = p;
     document.getElementById('btn-monthly').classList.toggle('active', p === 'monthly');
     document.getElementById('btn-annual').classList.toggle('active', p === 'annual');
+    document.getElementById('btn-check').classList.toggle('active', p === 'check');
     calcBudget();
   }
 
@@ -654,13 +665,15 @@
   function calcBudget() {
     let val = parseFloat(document.getElementById('income').value);
     if (!val || val <= 0) { document.getElementById('calc-output').style.display = 'none'; return; }
-    const monthly = period === 'annual' ? val / 12 : val;
+    // Per paycheck: show the split for one check (paid every two weeks)
+    const monthly = period === 'annual' ? val / 12 : period === 'check' ? val * 12 / 26 : val;
+    const sfx = period === 'check' ? '/check' : '/mo';
 
     const needs = monthly * 0.5, wants = monthly * 0.3, savings = monthly * 0.2;
 
-    document.getElementById('needs-amt').textContent = fmt(needs) + '/mo';
-    document.getElementById('wants-amt').textContent = fmt(wants) + '/mo';
-    document.getElementById('savings-amt').textContent = fmt(savings) + '/mo';
+    document.getElementById('needs-amt').textContent = fmt(needs) + sfx;
+    document.getElementById('wants-amt').textContent = fmt(wants) + sfx;
+    document.getElementById('savings-amt').textContent = fmt(savings) + sfx;
     document.getElementById('leg-needs').textContent = fmt(needs);
     document.getElementById('leg-wants').textContent = fmt(wants);
     document.getElementById('leg-savings').textContent = fmt(savings);
