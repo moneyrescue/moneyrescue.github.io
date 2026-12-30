@@ -543,7 +543,7 @@ article,.content-wrap>*{min-width:0}
     <!-- TIER 1: $9.99 -->
     <div class="prod-card">
       <div class="prod-top">
-        <div class="prod-tier"><div class="tier-dot" style="background:var(--green);"></div>Entry Level</div>
+        <div class="prod-tier"><div class="tier-dot" style="background:var(--green);"></div>Recommended starting point</div>
         <div class="prod-name">Debt-Free Blueprint 5-Day Action Plan</div>
         <div class="prod-tagline">One clear task per day for your first week — the system I built for myself, written down so you can use it too.</div>
         <div class="prod-price-wrap">
@@ -554,7 +554,7 @@ article,.content-wrap>*{min-width:0}
         <a class="prod-cta green" href="https://whop.com/debt-freeblueprint/debt-free-blueprint-5-day-action-plan">Get Instant Access →</a>
         <div style="text-align:center; margin-top:12px;">
   	<span style="color:var(--green); font-size:13px;">🔒 Secure checkout • Instant access</span><br>
- 	 <span style="color:var(--ink-light); font-size:12px;">30-day money-back guarantee • No questions asked</span>
+ 	 <span style="color:var(--ink-light); font-size:12px;">30-day money-back guarantee • No questions asked</span><br><span style="color:var(--ink-light); font-size:12px;">$9.99 one-time — less than a month of minimum-payment interest on most balances. Ladder: $9.99 start · $34.99 Stay-on-Track · $97 Complete.</span><br><span style="font-size:13px;"><a href="day-1-preview.html">Preview Day 1 free — no email required</a></span><br><span style="color:var(--ink-light); font-size:12px;">Questions or a broken file? Email <a href="mailto:info@debt-freeblueprint.com">info@debt-freeblueprint.com</a> — if something's wrong, we'll fix it or refund you, usually within a day.</span>
 	</div>
       </div>
       <div class="prod-divider"></div>
@@ -694,63 +694,6 @@ article,.content-wrap>*{min-width:0}
   <p>© 2026 The Debt-Free Blueprint · Digital products — no physical items ship</p>
 </footer>
 
-<!-- EXIT INTENT POPUP — Products Page -->
-<div id="products-exit-overlay" style="display:none;position:fixed;inset:0;background:rgba(10,31,69,0.85);z-index:99999;align-items:center;justify-content:center;padding:20px;">
-  <div style="background:#f4f6f8;max-width:520px;width:100%;border-radius:8px;overflow:hidden;position:relative;box-shadow:0 24px 80px rgba(0,0,0,0.5);">
-    <button onclick="closeProductsExit()" style="position:absolute;top:12px;right:16px;background:none;border:none;font-size:1.4rem;cursor:pointer;color:#888;line-height:1;z-index:2;">&#215;</button>
-    <div style="background:#102a43;padding:28px 32px 24px;">
-      <div style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:10px;">Before you go</div>
-      <div style="font-family:'Playfair Display',Georgia,serif;font-size:1.45rem;font-weight:900;color:#fff;line-height:1.25;margin-bottom:12px;">Start With Just Your First Week</div>
-      <div style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:6px;padding:14px 18px;">
-        <div style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:4px;">Example: interest on $15K @ 22% APR</div>
-        <div style="font-family:'Playfair Display',Georgia,serif;font-size:2rem;font-weight:700;color:#f5bc3f;" id="interest-counter">$0.0000</div>
-        <div style="font-size:11px;color:rgba(255,255,255,0.35);margin-top:2px;">accrued since this popup opened (about $9 per day)</div>
-      </div>
-    </div>
-    <div style="padding:24px 32px 28px;">
-      <p style="font-size:0.95rem;color:#526475;line-height:1.65;margin-bottom:20px;">
-        The 5-Day Action Plan is <strong style="color:#102a43;">$9.99</strong>: one clear task per day for five days, plus the formulas and reference cards. If it isn't useful, you have 30 days to get a full refund.
-      </p>
-      <a href="https://whop.com/debt-freeblueprint/debt-free-blueprint-5-day-action-plan" style="display:block;text-align:center;background:#147a4d;color:#fff;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:1.05rem;padding:14px 20px;border-radius:4px;text-decoration:none;margin-bottom:14px;">Get the 5-Day Action Plan — $9.99 →</a>
-      <div style="display:flex;justify-content:center;gap:20px;flex-wrap:wrap;padding:12px 0;border-top:1px solid #d7e0e8;border-bottom:1px solid #d7e0e8;margin-bottom:14px;">
-        <span style="font-size:12px;color:#888;">🔒 Secure checkout</span>
-        <span style="font-size:12px;color:#888;">⚡ Instant download</span>
-        <span style="font-size:12px;color:#888;">↩️ 30-day guarantee</span>
-      </div>
-      <button onclick="closeProductsExit()" style="display:block;width:100%;background:none;border:none;font-size:12px;color:#aaa;cursor:pointer;text-decoration:underline;padding:4px 0;">No thanks</button>
-    </div>
-  </div>
-</div>
-<script>
-  const principal = 15000, perSecond = (principal * 0.22 / 365) / 86400;
-  let counterInterval = null, productsExitShown = false;
-  function startCounter(){
-    if (counterInterval) return;
-    const start = Date.now();
-    counterInterval = setInterval(() => {
-      document.getElementById('interest-counter').textContent = '$' + (perSecond * (Date.now() - start) / 1000).toFixed(4);
-    }, 100);
-  }
-  function showProductsExit(){
-    if (productsExitShown || sessionStorage.getItem('productsExitShown')) return;
-    productsExitShown = true; sessionStorage.setItem('productsExitShown','true');
-    document.getElementById('products-exit-overlay').style.display = 'flex';
-    document.body.style.overflow = 'hidden'; startCounter();
-  }
-  function closeProductsExit(){
-    document.getElementById('products-exit-overlay').style.display = 'none';
-    document.body.style.overflow = '';
-    if (counterInterval){ clearInterval(counterInterval); counterInterval = null; }
-  }
-  if (!sessionStorage.getItem('productsExitShown') && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
-    document.addEventListener('mouseleave', e => { if (e.clientY <= 0) showProductsExit(); });
-    window.addEventListener('pagehide', showProductsExit);
-    let idle = setTimeout(showProductsExit, 90000);
-    ['mousemove','keypress','scroll','touchstart','click'].forEach(ev =>
-      document.addEventListener(ev, () => { clearTimeout(idle); idle = setTimeout(showProductsExit, 90000); }, {passive:true}));
-  }
-  document.getElementById('products-exit-overlay').addEventListener('click', e => { if (e.target === e.currentTarget) closeProductsExit(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeProductsExit(); });
-</script>
+<!-- Exit-intent popup removed Dec 29, 2026 per HeyCatch audit -->
 </body>
 </html>
